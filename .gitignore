@@ -40,3 +40,13 @@ secrets.yaml
 .DS_Store
 .idea/
 .vscode/
+
+# --- local deploy config + session scratch ---
+.deploy.env
+scratch/
+
+# --- regenerated probe/debug face artifacts (from build_debug.py) ---
+watchfaces/solar-soc/debug-glyphs/
+watchfaces/solar-soc/solar-probe-*.bin
+watchfaces/solar-soc/solar-debug*.bin
+watchfaces/solar-soc/solar-*-rle.bin

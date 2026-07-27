@@ -62,8 +62,7 @@ RATE_RGB  = (240, 200, 120)  # pale gold rate digits
 LABEL_RGB = (132, 149, 174)  # muted slate for the ¢/kWh label
 SUN_RGB   = (255, 186, 84)   # sun motif
 
-# DejaVu fonts (install `fonts-dejavu`). Override the dir with $MOYOUNG_FONT_DIR if needed.
-FONT_DIR = os.environ.get("MOYOUNG_FONT_DIR", "/usr/share/fonts/truetype/dejavu")
+FONT_DIR = "/usr/share/fonts/truetype/dejavu"
 F_BOLD = os.path.join(FONT_DIR, "DejaVuSans-Bold.ttf")
 F_COND = os.path.join(FONT_DIR, "DejaVuSansCondensed-Bold.ttf")
 
