@@ -43,6 +43,7 @@ secrets.yaml
 
 # --- local deploy config + session scratch ---
 .deploy.env
+.public-denylist
 scratch/
 
 # --- regenerated probe/debug face artifacts (from build_debug.py) ---

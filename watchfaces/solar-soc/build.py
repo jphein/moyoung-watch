@@ -50,7 +50,7 @@ INCLUDE_RATE = False
 # a verified clean direct transfer (102/102 + ack) — so the hard 2-level posterize / flat bg / tiny
 # glyphs are mis-rendered by the MOY-ERJ3 firmware. The earlier POSTERIZE-8 + gradient config
 # demonstrably rendered SoC+clock cleanly (JP saw "78% and the time"). So LEAN is OFF: use the
-# proven-render config. (Transfer reliability is solved separately via a held direct katana flash.)
+# proven-render config. (Transfer reliability is solved separately via a held direct desktop flash.)
 LEAN = False
 POSTERIZE = 2 if LEAN else 8   # glyph edge alpha levels (fewer = smaller RLE, harder edges)
 BG_LEAN = (11, 16, 28)         # solid dark navy backing when LEAN (trivially x-invariant)
