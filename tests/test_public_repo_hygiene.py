@@ -18,7 +18,7 @@ DENYLIST = ROOT / ".public-denylist"
 SELF = pathlib.Path(__file__).resolve()
 
 PRIVATE_IP = re.compile(
-    r"(?<![\d.])(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?![\d.])"
+    r"(?<![\d.])(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?!\.?\d)"
 )
 MAC = re.compile(r"(?<![0-9A-Fa-f:])(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f:])")
 ALLOWED_MACS = {"AA:BB:CC:DD:EE:FF", "00:00:00:00:00:00", "06:05:04:03:02:01"}
@@ -53,7 +53,9 @@ def test_scanner_sees_a_planted_leak():
     # positive control: the patterns must fire on real-looking values
     assert PRIVATE_IP.search("host 192.168.1.20 up")
     assert PRIVATE_IP.search("vm=10.0.0.5")
+    assert PRIVATE_IP.search("the VM at 192.168.1.20.")  # sentence-final period
     assert not PRIVATE_IP.search("version 110.0.0.51")
+    assert not PRIVATE_IP.search("oid 10.0.0.5.1")
     assert MAC.search("addr 12:34:56:78:9A:BC")
 
 
