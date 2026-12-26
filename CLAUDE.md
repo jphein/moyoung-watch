@@ -28,7 +28,10 @@ pre-split history lives there; do not cross-sync anymore.
 
 - **PUBLIC repo**: no LAN IPs, hostnames, vault item names, or MACs in tracked files. Deploy
   config lives in the gitignored `.deploy.env` (`MOYOUNG_VM`, `MOYOUNG_HA_URL`,
-  `MOYOUNG_HA_TOKEN_CMD`); MACs only in `scratch/`.
+  `MOYOUNG_HA_TOKEN_CMD`); MACs only in `scratch/`. Mechanism: `tests/test_public_repo_hygiene.py`
+  (RFC 1918 IPs and MACs in tracked files). Hostnames and vault item names: none yet (2026-12-15).
+  The same test reads a gitignored `.public-denylist` (one term per line) and skips without it.
+  No gate host has one yet. gitleaks: none yet (2026-12-15).
 - Conventional commits, **no AI co-author trailer**.
 - Tests before shipping: `pytest` (root, integration-level offline) **and** `cd client && pytest`.
 - Deploy to the HA VM with `./deploy-moyoung-cc.sh` (validate → snapshot → atomic deploy →
